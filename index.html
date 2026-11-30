@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MITM Faculty Portal</title>
+<link rel="icon" href="/logo.jpg">
+<style>
+:root{--navy:#1f3a68;--navy2:#2c5090;--gold:#c8962e;--bg:#f3f5f9;--card:#fff;--line:#dde3ee;--txt:#1d2433;--mut:#66718a;--red:#c0392b;--grn:#1e8a4c}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--txt)}
+header.top{background:var(--navy);color:#fff;padding:12px 20px;border-bottom:4px solid var(--gold);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header.top h1{margin:0;font-size:18px;letter-spacing:.2px}
+header.top small{display:block;opacity:.85;font-size:12px}
+header.top .sp{flex:1}
+header.top .who{font-size:13px}
+button,.btn{font:inherit;border:0;border-radius:6px;padding:7px 13px;cursor:pointer;background:var(--navy2);color:#fff}
+button:hover{filter:brightness(1.1)}
+button.sec{background:#e8ecf5;color:var(--navy)}
+button.del{background:#fbe9e7;color:var(--red);padding:4px 9px}
+button.ghost{background:transparent;border:1px solid #ffffff66}
+nav.tabs{display:flex;gap:4px;padding:10px 20px 0;flex-wrap:wrap;background:#e9edf5;border-bottom:1px solid var(--line)}
+nav.tabs button{background:transparent;color:var(--navy);border-radius:6px 6px 0 0;padding:9px 14px}
+nav.tabs button.on{background:var(--card);font-weight:600;box-shadow:0 -2px 0 var(--gold) inset}
+main{padding:20px;max-width:1300px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:16px;color:var(--navy)}
+.grid{display:grid;gap:12px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;border-left:4px solid var(--gold)}
+.stat b{display:block;font-size:26px;color:var(--navy)}
+.stat span{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:end}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+input,select,textarea{width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff}
+textarea{min-height:60px}
+select[multiple]{min-height:130px}
+.tw{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f0f3fa;position:sticky;top:0;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--navy)}
+tr:hover td{background:#fafbfe}
+.bar{display:flex;gap:10px;margin-bottom:10px;align-items:center;flex-wrap:wrap}
+.bar input{max-width:280px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.cols2{grid-template-columns:1fr}}
+.msg{padding:9px 12px;border-radius:6px;margin-bottom:12px}
+.msg.ok{background:#e6f5ec;color:var(--grn)}.msg.err{background:#fbe9e7;color:var(--red)}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;background:#e8ecf5;color:var(--navy);font-size:12px}
+.login{max-width:400px;margin:60px auto}
+.login .roles{display:flex;gap:8px;margin-bottom:14px}
+.login .roles button{flex:1}
+.login .roles button.on{background:var(--navy)}
+.login .roles button:not(.on){background:#e8ecf5;color:var(--navy)}
+.login label{margin-top:10px}
+.mut{color:var(--mut)}
+.barrow{display:flex;align-items:center;gap:8px;margin:5px 0}
+.barrow i{display:block;height:14px;background:var(--navy2);border-radius:3px}
+.barrow span{min-width:130px}
+header.top img.logo{width:58px;height:58px;border-radius:50%;background:#fff;padding:2px;flex:none}
+.login .lg{display:block;width:96px;height:96px;margin:0 auto 10px;border-radius:50%}
+.pre{white-space:pre-wrap}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:12px}
+.ph{border:1px solid var(--line);border-radius:8px;padding:6px;background:#fafbfe}
+.ph img{width:100%;height:140px;object-fit:cover;border-radius:6px;display:block;margin-bottom:6px}
+.ph input{margin-bottom:6px}
+.disc{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px;background:#fafbfe}
+.disc .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+@media(max-width:700px){.disc .row2{grid-template-columns:1fr}}
+.bar a.btn{text-decoration:none;display:inline-block}
+a.btn.sm{padding:4px 9px;font-size:13px;text-decoration:none;display:inline-block}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:16px}
+</style>
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="/logo.jpg" alt="MIT Mysore logo">
+  <div>
+    <h1>Maharaja Institute of Technology Mysore</h1>
+    <small>An Autonomous Institution Affiliated to VTU, Belagavi · Belawadi, Srirangapatna Tq, Mandya, Karnataka 571477</small>
+  </div>
+  <div class="sp"></div>
+  <div class="who" id="who"></div>
+</header>
+<div id="app"></div>
+<footer>MITM Faculty Place-Assignment Portal · runs offline on the local network</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let me = null, tab = "", C = {}, entFilter = {};   // C = cached lists
+
+async function api(method, url, body) {
+  const o = {method, headers: {}};
+  if (body instanceof ArrayBuffer) { o.body = body; o.headers["Content-Type"] = "application/octet-stream"; }
+  else if (body) { o.body = JSON.stringify(body); o.headers["Content-Type"] = "application/json"; }
+  const r = await fetch(url, o);
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) { if (r.status === 401 && me) { me = null; render(); } throw new Error(j.error || r.statusText); }
+  return j;
+}
+function flash(msg, ok = true) {
+  const d = document.createElement("div"); d.className = "msg " + (ok ? "ok" : "err"); d.textContent = msg;
+  const m = $("#flash"); if (m) { m.prepend(d); setTimeout(() => d.remove(), 4000); }
+}
+const wrap = fn => async (...a) => { try { await fn(...a); } catch (e) { flash(e.message, false); } };
+
+async function load(...names) { await Promise.all(names.map(async n => C[n] = await api("GET", "/api/" + n))); }
+const opts = (list, label, sel, blank) => (blank !== undefined ? `<option value="">${blank}</option>` : "") +
+  list.map(x => `<option value="${x.id}" ${x.id == sel ? "selected" : ""}>${esc(typeof label === "function" ? label(x) : x[label])}</option>`).join("");
+
+/* ---------- login ---------- */
+let loginRole = "admin";
+function renderLogin() {
+  $("#who").innerHTML = "";
+  $("#app").innerHTML = `<form class="card login" id="lf" autocomplete="on"><img class="lg" src="/logo.jpg" alt="MIT Mysore"><h2 style="text-align:center">Sign in</h2>
+    <div class="roles"><button type="button" id="rA" class="${loginRole==="admin"?"on":""}">Admin</button><button type="button" id="rF" class="${loginRole==="faculty"?"on":""}">Faculty</button></div>
+    <div id="flash"></div>
+    <label for="lu">${loginRole === "admin" ? "Username" : "Employee ID"}</label>
+    <input id="lu" name="username" type="text" autocomplete="username" autocapitalize="off">
+    <label for="lp">Password</label>
+    <input id="lp" name="password" type="password" autocomplete="current-password">
+    <label style="display:flex;gap:6px;align-items:center;margin:8px 0 0;cursor:pointer"><input type="checkbox" id="sp" style="width:auto"> Show password (see the letters)</label>
+    <p><button type="submit" style="width:100%">Login</button></p>
+    <p class="mut">${loginRole === "admin" ? "Default: admin / admin123" : "Default password for new faculty: faculty123"}</p>
+    <p class="mut" style="font-size:11px">Portal version 7</p></form>`;
+  $("#rA").onclick = () => { loginRole = "admin"; renderLogin(); };
+  $("#rF").onclick = () => { loginRole = "faculty"; renderLogin(); };
+  $("#sp").onchange = () => { $("#lp").type = $("#sp").checked ? "text" : "password"; };
+  $("#lf").onsubmit = wrap(async e => {
+    e.preventDefault();
+    await api("POST", "/api/login", {role: loginRole, username: $("#lu").value, password: $("#lp").value});
+    me = await api("GET", "/api/me"); tab = me.role === "admin" ? "dash" : "mine"; render();
+  });
+}
+
+/* ---------- shell ---------- */
+const ADMIN_TABS = [["dash","Dashboard"],["loc","Districts & Taluks"],["places","Places"],["colleges","Colleges"],["fac","Faculty"],["assign","Assign Faculty"],["entries","Visit Reports"],["reports","Reports & Summary"],["data","Excel / Backup"],["pw","Password"]];
+const FAC_TABS = [["mine","My Assignments"],["myent","My Visit Reports"],["fplaces","Places & Colleges"],["freport","Generate Reports"],["pw","Password"]];
+function render() {
+  if (!me) return renderLogin();
+  $("#who").innerHTML = `${esc(me.name)} <span class="pill">${me.role}</span> <button class="ghost" id="lo">Logout</button>`;
+  $("#lo").onclick = async () => { await fetch("/logout", {method: "POST"}); me = null; renderLogin(); };
+  const tabs = me.role === "admin" ? ADMIN_TABS : FAC_TABS;
+  $("#app").innerHTML = `<nav class="tabs">${tabs.map(([k, n]) => `<button data-k="${k}" class="${k===tab?"on":""}">${n}</button>`).join("")}</nav><main><div id="flash"></div>${me.default_pw ? `<div class="msg err"><b>Security warning:</b> you are still using the default admin password. Open the <b>Password</b> tab and change it now, especially before sharing the portal beyond your own PC.</div>` : ""}<div id="view"></div></main>`;
+  document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => { tab = b.dataset.k; render(); });
+  wrap(VIEWS[tab])();
+}
+
+/* ---------- generic helpers ---------- */
+function table(cols, data, delUrl, empty = "No records yet.") {
+  if (!data.length) return `<p class="mut">${empty}</p>`;
+  return `<div class="tw"><table><thead><tr>${cols.map(c => `<th>${c[1]}</th>`).join("")}${delUrl ? "<th></th>" : ""}</tr></thead><tbody>` +
+    data.map(r => `<tr>${cols.map(c => `<td>${esc(typeof c[0] === "function" ? c[0](r) : r[c[0]])}</td>`).join("")}${delUrl ? `<td><button class="del" data-del="${delUrl}/${r.id}">Remove</button></td>` : ""}</tr>`).join("") + `</tbody></table></div>`;
+}
+function bindDeletes(after) {
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = wrap(async () => {
+    if (!confirm("Remove this record? Linked records may also be removed.")) return;
+    await api("DELETE", b.dataset.del); flash("Removed"); await after();
+  }));
+}
+function bindSearch(id, tbodySel = "#view tbody") {
+  const el = $(id); if (!el) return;
+  el.oninput = () => { const q = el.value.toLowerCase(); document.querySelectorAll(tbodySel + " tr").forEach(tr => tr.style.display = tr.textContent.toLowerCase().includes(q) ? "" : "none"); };
+}
+// cascading district -> taluk selects
+function cascade(dId, tId) {
+  const fill = () => { const d = $(dId).value; $(tId).innerHTML = `<option value="">— Taluk —</option>` + C.taluks.filter(t => t.district_id == d).map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join(""); };
+  $(dId).onchange = fill; fill();
+}
+const val = id => $(id).value;
+function placeLabel(p) { return `${p.name} (${[p.taluk, p.district].filter(Boolean).join(", ")})`; }
+
+/* ---------- ADMIN VIEWS ---------- */
+const VIEWS = {};
+VIEWS.dash = async () => {
+  const s = await api("GET", "/api/stats"); await load("assignments");
+  const max = Math.max(1, ...s.by_district.map(x => x.n));
+  const st = [["districts","Districts"],["taluks","Taluks"],["places","Places"],["colleges","Colleges"],["faculty","Faculty"],["assignments","Assignments"],["unassigned","Unassigned faculty"],["entries","Visit reports"]];
+  $("#view").innerHTML = `<div class="grid stats">${st.map(([k, n]) => `<div class="stat"><b>${s[k]}</b><span>${n}</span></div>`).join("")}</div><br>
+  <div class="cols2"><div class="card"><h2>Assignments by district</h2>${s.by_district.map(x => `<div class="barrow"><span>${esc(x.district)}</span><i style="width:${x.n / max * 200}px"></i>${x.n}</div>`).join("") || '<p class="mut">No assignments yet.</p>'}</div>
+  <div class="card"><h2>Latest faculty entries</h2>${table([["faculty","Faculty"],["title","Title"],["entry_date","Date"]], s.recent)}</div></div>
+  <div class="card"><h2>Current assignments</h2>${table([["faculty","Faculty"],["department","Dept"],["place","Place"],["taluk","Taluk"],["district","District"],["college","College"],["status","Status"]], C.assignments.slice(0, 15))}</div>`;
+};
+
+VIEWS.loc = async () => {
+  await load("districts", "taluks");
+  $("#view").innerHTML = `<div class="cols2">
+  <div class="card"><h2>Districts (${C.districts.length})</h2>
+    <div class="bar"><input id="nd" placeholder="New district name"><button id="ad">Add district</button></div>
+    <div class="bar"><input id="sd" placeholder="Search…"></div>${table([["name","District"],["taluk_count","Taluks"]], C.districts, "/api/districts")}</div>
+  <div class="card"><h2>Taluks (${C.taluks.length})</h2>
+    <div class="form"><div><label>District</label><select id="td">${opts(C.districts, "name", "", "— District —")}</select></div>
+    <div><label>New taluk</label><input id="nt"></div><div><button id="at">Add taluk</button></div></div><br>
+    <div class="bar"><input id="st" placeholder="Search taluks…"></div>${table([["district","District"],["name","Taluk"]], C.taluks, "/api/taluks")}</div></div>`;
+  $("#ad").onclick = wrap(async () => { await api("POST", "/api/districts", {name: val("#nd")}); flash("District added"); VIEWS.loc(); });
+  $("#at").onclick = wrap(async () => { await api("POST", "/api/taluks", {district_id: val("#td"), name: val("#nt")}); flash("Taluk added"); VIEWS.loc(); });
+  bindDeletes(VIEWS.loc);
+  const f = (inp, idx) => $(inp).oninput = e => { const q = e.target.value.toLowerCase(); document.querySelectorAll(".cols2 .card")[idx].querySelectorAll("tbody tr").forEach(tr => tr.style.display = tr.textContent.toLowerCase().includes(q) ? "" : "none"); };
+  f("#sd", 0); f("#st", 1);
+};
+
+function placeForm(kind) {   // kind: places | colleges ; shared by admin & faculty
+  const isCol = kind === "colleges";
+  return `<div class="card"><h2>Add ${isCol ? "college" : "place"} manually</h2><div class="form">
+    <div><label>${isCol ? "College name" : "Place name"}</label><input id="pn"></div>
+    ${isCol ? `<div><label>College code (optional)</label><input id="pc"></div>` : `<div><label>Address / landmark (optional)</label><input id="pa"></div>`}
+    <div><label>District</label><select id="pd">${opts(C.districts, "name", "", "— District —")}</select></div>
+    <div><label>Taluk</label><select id="pt"></select></div>
+    <div><button id="pb">Add</button></div></div></div>`;
+}
+function bindPlaceForm(kind, after) {
+  cascade("#pd", "#pt");
+  $("#pb").onclick = wrap(async () => {
+    const b = {name: val("#pn"), district_id: val("#pd"), taluk_id: val("#pt")};
+    if (kind === "colleges") b.code = val("#pc"); else b.address = val("#pa");
+    await api("POST", "/api/" + kind, b); flash("Added"); await after();
+  });
+}
+VIEWS.places = async () => {
+  await load("districts", "taluks", "places");
+  $("#view").innerHTML = placeForm("places") + `<div class="card"><h2>Places (${C.places.length})</h2><div class="bar"><input id="s" placeholder="Search…"></div>
+    ${table([["name","Place"],["taluk","Taluk"],["district","District"],["address","Address"],["added_by","Added by"]], C.places, "/api/places")}</div>`;
+  bindPlaceForm("places", VIEWS.places); bindDeletes(VIEWS.places); bindSearch("#s");
+};
+VIEWS.colleges = async () => {
+  await load("districts", "taluks", "colleges");
+  $("#view").innerHTML = placeForm("colleges") + `<div class="card"><h2>Colleges (${C.colleges.length})</h2><div class="bar"><input id="s" placeholder="Search…"></div>
+    ${table([["name","College"],["code","Code"],["taluk","Taluk"],["district","District"],["added_by","Added by"]], C.colleges, "/api/colleges")}</div>`;
+  bindPlaceForm("colleges", VIEWS.colleges); bindDeletes(VIEWS.colleges); bindSearch("#s");
+};
+
+VIEWS.fac = async () => {
+  await load("faculty");
+  $("#view").innerHTML = `<div class="card"><h2>Add faculty</h2><div class="form">
+    <div><label>Employee ID *</label><input id="fe"></div><div><label>Name *</label><input id="fn"></div>
+    <div><label>Department</label><input id="fd" placeholder="e.g. ISE"></div><div><label>Designation</label><input id="fg" placeholder="e.g. Assistant Professor"></div>
+    <div><label>Email</label><input id="fm"></div><div><label>Phone</label><input id="fp"></div>
+    <div><label>Login password</label><input id="fw" placeholder="faculty123"></div><div><button id="fb">Add faculty</button></div></div></div>
+    <div class="card"><h2>Faculty (${C.faculty.length})</h2><div class="bar"><input id="s" placeholder="Search…"><button class="sec" id="rp">Reset a password…</button></div>
+    ${table([["emp_id","Emp ID"],["name","Name"],["department","Dept"],["designation","Designation"],["email","Email"],["phone","Phone"],["assignments","Assigned"],["entries","Entries"]], C.faculty, "/api/faculty")}</div>`;
+  $("#fb").onclick = wrap(async () => {
+    await api("POST", "/api/faculty", {emp_id: val("#fe"), name: val("#fn"), department: val("#fd"), designation: val("#fg"), email: val("#fm"), phone: val("#fp"), password: val("#fw")});
+    flash("Faculty added"); VIEWS.fac();
+  });
+  $("#rp").onclick = wrap(async () => {
+    const emp = prompt("Employee ID to reset:"); if (!emp) return;
+    const f = C.faculty.find(x => x.emp_id === emp.trim()); if (!f) throw new Error("No faculty with that Emp ID");
+    const pw = prompt("New password for " + f.name + ":"); if (!pw) return;
+    await api("PUT", "/api/faculty/" + f.id, {password: pw}); flash("Password updated");
+  });
+  bindDeletes(VIEWS.fac); bindSearch("#s");
+};
+
+VIEWS.assign = async () => {
+  await load("faculty", "places", "colleges", "districts", "taluks", "assignments");
+  $("#view").innerHTML = `<div class="card"><h2>Assign faculty to places</h2>
+    <div class="form"><div><label>Faculty *</label><select id="af">${opts(C.faculty, f => `${f.name} (${f.emp_id}${f.department ? ", " + f.department : ""})`, "", "— Faculty —")}</select></div>
+    <div><label>Filter places by district</label><select id="ad">${opts(C.districts, "name", "", "All districts")}</select></div>
+    <div><label>Filter by taluk</label><select id="at"></select></div>
+    <div><label>College (optional)</label><select id="ac">${opts(C.colleges, c => `${c.name}${c.taluk ? " – " + c.taluk : ""}`, "", "— None —")}</select></div>
+    <div style="grid-column:1/-1"><label>Places * (Ctrl/Cmd-click to select several)</label><select id="ap" multiple></select></div>
+    <div style="grid-column:1/-1"><label>Purpose / notes</label><input id="au" placeholder="e.g. Admission outreach, PU college visit"></div>
+    <div><button id="ab">Assign</button></div></div>
+    <p class="mut">Place missing? Add it under the Places tab (district &amp; taluk dropdowns come from the Excel data).</p></div>
+    <div class="card"><h2>All assignments (${C.assignments.length})</h2><div class="bar"><input id="s" placeholder="Search by faculty, place, district…"></div>
+    ${table([["faculty","Faculty"],["emp_id","Emp ID"],["place","Place"],["taluk","Taluk"],["district","District"],["college","College"],["purpose","Purpose"],["assigned_on","Date"],["status","Status"]], C.assignments, "/api/assignments")}</div>`;
+  const fillTaluk = () => { const d = val("#ad"); $("#at").innerHTML = `<option value="">All taluks</option>` + C.taluks.filter(t => t.district_id == d).map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join(""); fillPlaces(); };
+  const fillPlaces = () => { const d = val("#ad"), t = val("#at");
+    $("#ap").innerHTML = opts(C.places.filter(p => (!d || p.district_id == d) && (!t || p.taluk_id == t)), placeLabel); };
+  $("#ad").onchange = fillTaluk; $("#at").onchange = fillPlaces; fillTaluk();
+  $("#ab").onclick = wrap(async () => {
+    const ids = [...$("#ap").selectedOptions].map(o => +o.value);
+    if (!val("#af")) throw new Error("Choose a faculty"); if (!ids.length) throw new Error("Choose at least one place");
+    const r = await api("POST", "/api/assignments", {faculty_id: val("#af"), place_ids: ids, college_id: val("#ac"), purpose: val("#au")});
+    flash(`${r.added} assignment(s) added`); VIEWS.assign();
+  });
+  bindDeletes(VIEWS.assign); bindSearch("#s");
+};
+
+/* ---------- VISIT REPORTS (shared by faculty & admin) ---------- */
+const today = () => new Date().toISOString().slice(0, 10);
+const collegeLabel = c => `${c.name}${c.taluk ? " – " + c.taluk : ""}`;
+function placeOptsGrouped(sel) {
+  const aset = new Set((C.assignments || []).map(a => a.place_id));
+  const sel_ = v => v == sel ? "selected" : "";
+  const one = p => `<option value="${p.id}" ${sel_(p.id)}>${esc(placeLabel(p))}</option>`;
+  return `<option value="">— Place —</option>` +
+    (aset.size ? `<optgroup label="Assigned to me">${C.places.filter(p => aset.has(p.id)).map(one).join("")}</optgroup>` : "") +
+    `<optgroup label="${aset.size ? "All other places" : "All places"}">${C.places.filter(p => !aset.has(p.id)).map(one).join("")}</optgroup>`;
+}
+async function shrink(file) {                    // resize big phone photos before upload
+  try {
+    if (!file.type.startsWith("image/") || file.type === "image/gif") return file;
+    const bmp = await createImageBitmap(file), sc = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const cv = document.createElement("canvas"); cv.width = Math.round(bmp.width * sc); cv.height = Math.round(bmp.height * sc);
+    const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(bmp, 0, 0, cv.width, cv.height);
+    const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.85));
+    return blob && blob.size < file.size ? blob : file;
+  } catch (e) { return file; }
+}
+function visitTable(list, role) {
+  if (!list.length) return `<p class="mut">No visit reports found.</p>`;
+  const adm = role === "admin";
+  return `<div class="tw"><table><thead><tr><th>Date</th>${adm ? "<th>Faculty</th>" : ""}<th>Title</th><th>Place</th><th>College</th><th>Students</th><th>Photos</th><th>Disc.</th><th></th></tr></thead><tbody>` +
+    list.map(e => `<tr><td>${esc(e.entry_date)}</td>${adm ? `<td>${esc(e.faculty)}<br><small class="mut">${esc(e.emp_id)}</small></td>` : ""}<td>${esc(e.title)}</td>
+      <td>${esc(e.place)}<br><small class="mut">${esc([e.taluk, e.district].filter(Boolean).join(", "))}</small></td><td>${esc(e.college)}</td>
+      <td>${e.students_met || 0}</td><td>${e.photos}</td><td>${e.discussions}</td>
+      <td style="white-space:nowrap"><button class="sec" data-open="${e.id}">${adm ? "View" : "Open / Edit"}</button>
+      <a class="btn sm" href="/api/report/visit/${e.id}.pdf" target="_blank">PDF</a> <button class="del" data-delv="${e.id}">Remove</button></td></tr>`).join("") + `</tbody></table></div>`;
+}
+function bindVisitTable(role, back) {
+  document.querySelectorAll("[data-open]").forEach(b => b.onclick = wrap(() => openVisit(+b.dataset.open, role === "admin", back)));
+  document.querySelectorAll("[data-delv]").forEach(b => b.onclick = wrap(async () => {
+    if (!confirm("Remove this visit report with its photos and discussions?")) return;
+    await api("DELETE", "/api/entries/" + b.dataset.delv); flash("Visit report removed"); await back();
+  }));
+}
+
+async function openVisit(id, ro, back) {
+  if (!ro) await load("places", "colleges", "assignments"); else await load("places", "colleges");
+  const d = await api("GET", "/api/entry/" + id), e = d.entry;
+  const basic = ro ? `<div class="form">${[["Faculty", `${e.faculty} (${e.emp_id})`], ["Date", e.entry_date], ["Place", [e.place, e.taluk, e.district].filter(Boolean).join(", ")], ["College", e.college], ["Students interacted", e.students_met || 0]]
+      .map(([k, x]) => `<div><label>${k}</label><b>${esc(x || "-")}</b></div>`).join("")}</div>
+      <p><label>Title</label><b>${esc(e.title)}</b></p><p><label>Details</label><span class="pre">${esc(e.details || "-")}</span></p><p><label>Outcome / overall feedback</label><span class="pre">${esc(e.outcome || "-")}</span></p>`
+    : `<div class="form"><div><label>Title *</label><input id="vt" value="${esc(e.title)}"></div><div><label>Date of visit</label><input id="vd" type="date" value="${esc(e.entry_date)}"></div>
+      <div><label>Place</label><select id="vp">${placeOptsGrouped(e.place_id)}</select></div><div><label>College / School</label><select id="vc">${opts(C.colleges, collegeLabel, e.college_id, "— College —")}</select></div>
+      <div><label>Students interacted</label><input id="vs" type="number" min="0" value="${e.students_met || 0}"></div></div>
+      <p><label>Details of the visit</label><textarea id="vx" rows="4">${esc(e.details)}</textarea></p><p><label>Outcome / overall feedback</label><textarea id="vo" rows="3">${esc(e.outcome)}</textarea></p>
+      <button id="vsave">Save basic information</button>`;
+  const photos = `<div class="photos">${d.photos.map(p => `<div class="ph"><a href="/api/photo/${p.id}" target="_blank"><img loading="lazy" src="/api/photo/${p.id}" alt=""></a>
+      ${ro ? `<small>${esc(p.caption)}</small>` : `<input data-cap="${p.id}" value="${esc(p.caption)}" placeholder="Caption"><button class="del" data-delp="${p.id}">Remove</button>`}</div>`).join("") || '<p class="mut">No photos yet.</p>'}</div>` +
+    (ro ? "" : `<div class="bar"><input type="file" id="pf" accept="image/*" multiple style="max-width:320px"><input id="pcap" placeholder="Caption (optional)" style="max-width:240px"><button id="pu">Upload photos</button><span class="mut" id="pst"></span></div>
+      <p class="mut">JPG/PNG/WEBP, up to 12 photos. Photos are resized automatically and location data is removed.</p>`);
+  const disc = d.discussions.map((x, i) => ro
+    ? `<div class="disc"><b>${esc(x.student_name || "Student")}</b> <span class="mut">${esc(x.student_info)}</span><div class="row2"><div><label>Student's input / feedback</label><span class="pre">${esc(x.student_input)}</span></div><div><label>Faculty response</label><span class="pre">${esc(x.faculty_response || "-")}</span></div></div></div>`
+    : `<div class="disc" data-id="${x.id}"><div class="form"><div><label>Student name</label><input data-f="student_name" value="${esc(x.student_name)}"></div><div><label>Class / school</label><input data-f="student_info" value="${esc(x.student_info)}"></div></div>
+      <div class="row2"><div><label>Student's input / feedback *</label><textarea data-f="student_input">${esc(x.student_input)}</textarea></div><div><label>Faculty response</label><textarea data-f="faculty_response">${esc(x.faculty_response)}</textarea></div></div>
+      <p><button data-sd="${x.id}">Save</button> <button class="del" data-dd="${x.id}">Remove</button></p></div>`).join("") || '<p class="mut">No student discussions recorded.</p>';
+  const addDisc = ro ? "" : `<div class="card" style="background:#f7f9fd"><h2>Add student input &amp; your response</h2><div class="form"><div><label>Student name (optional)</label><input id="dn"></div><div><label>Class / school (optional)</label><input id="di" placeholder="e.g. PUC II, Govt PU College"></div></div>
+      <div class="row2 disc" style="border:0;background:none;padding:0"><div><label>Student's input / feedback / question *</label><textarea id="dq"></textarea></div><div><label>Faculty response</label><textarea id="dr"></textarea></div></div><p><button id="da">Add</button></p></div>`;
+  $("#view").innerHTML = `<div class="bar"><button class="sec" id="bk">← Back</button><a class="btn" href="/api/report/visit/${id}.pdf" target="_blank">Download PDF letter</a><span class="mut">Visit report #${id}</span></div>
+    <div class="card"><h2>Basic information</h2>${basic}</div><div class="card"><h2>Photographs (${d.photos.length})</h2>${photos}</div>
+    <div class="card"><h2>Discussions with students (${d.discussions.length})</h2>${disc}${addDisc}</div>`;
+  const again = () => openVisit(id, ro, back);
+  $("#bk").onclick = wrap(back);
+  if (ro) return;
+  $("#vsave").onclick = wrap(async () => { await api("PUT", "/api/entries/" + id, {title: val("#vt"), entry_date: val("#vd"), place_id: val("#vp"), college_id: val("#vc"), students_met: val("#vs"), details: val("#vx"), outcome: val("#vo")}); flash("Saved"); });
+  $("#pu").onclick = wrap(async () => {
+    const files = [...$("#pf").files]; if (!files.length) throw new Error("Choose one or more photos first");
+    let n = 0;
+    for (const f of files) {
+      $("#pst").textContent = `Uploading ${++n} of ${files.length}…`;
+      const blob = await shrink(f);
+      const r = await fetch(`/api/photos?entry_id=${id}&name=${encodeURIComponent(f.name)}&caption=${encodeURIComponent(val("#pcap"))}`, {method: "POST", headers: {"Content-Type": "application/octet-stream"}, body: blob});
+      if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(`${f.name}: ${j.error || r.statusText}`); }
+    }
+    flash(`${files.length} photo(s) uploaded`); await again();
+  });
+  document.querySelectorAll("[data-cap]").forEach(i => i.onchange = wrap(async () => { await api("PUT", "/api/photos/" + i.dataset.cap, {caption: i.value}); flash("Caption saved"); }));
+  document.querySelectorAll("[data-delp]").forEach(b => b.onclick = wrap(async () => { if (confirm("Remove this photo?")) { await api("DELETE", "/api/photos/" + b.dataset.delp); await again(); } }));
+  $("#da").onclick = wrap(async () => { await api("POST", "/api/discussions", {entry_id: id, student_name: val("#dn"), student_info: val("#di"), student_input: val("#dq"), faculty_response: val("#dr")}); flash("Discussion added"); await again(); });
+  document.querySelectorAll("[data-sd]").forEach(b => b.onclick = wrap(async () => {
+    const box = b.closest(".disc"), body = {}; box.querySelectorAll("[data-f]").forEach(i => body[i.dataset.f] = i.value);
+    await api("PUT", "/api/discussions/" + b.dataset.sd, body); flash("Saved");
+  }));
+  document.querySelectorAll("[data-dd]").forEach(b => b.onclick = wrap(async () => { if (confirm("Remove this discussion?")) { await api("DELETE", "/api/discussions/" + b.dataset.dd); await again(); } }));
+}
+
+/* ---------- report generation form (both portals) ---------- */
+function reportForm(role) {
+  const adm = role === "admin";
+  const types = adm ? [["summary", "Overall summary of all faculty (PDF)"], ["faculty", "Individual faculty report (PDF)"], ["visit", "Single visit report - college letter (PDF)"], ["excel", "Excel workbook: summary, visits and discussions"]]
+    : [["visit", "Single visit report - college letter (PDF)"], ["faculty", "My summary report - all my visits (PDF)"]];
+  return `<div class="card"><h2>Generate report</h2><div class="form">
+    <div><label>Report type</label><select id="rt">${types.map(([k, n]) => `<option value="${k}">${n}</option>`).join("")}</select></div>
+    <div id="rfw"><label>Faculty</label><select id="rf">${opts(C.faculty || [], f => `${f.name} (${f.emp_id})`, "", "— Faculty —")}</select></div>
+    <div id="rvw"><label>Visit report</label><select id="rv">${opts(C.entries, e => `#${e.id} · ${e.entry_date} · ${e.title}${adm ? " (" + e.faculty + ")" : ""}`, "", "— Visit —")}</select></div>
+    <div id="rd1"><label>From date</label><input type="date" id="r1"></div><div id="rd2"><label>To date</label><input type="date" id="r2"></div>
+    <div><button id="rg">Generate</button></div></div>
+    <p class="mut">PDFs use the MIT Mysore letterhead and open in a new tab, where you can print or save them.</p></div>`;
+}
+function bindReportForm(role) {
+  const adm = role === "admin", show = (id, on) => $(id).style.display = on ? "" : "none";
+  const sync = () => { const t = val("#rt"); show("#rfw", adm && t === "faculty"); show("#rvw", t === "visit"); show("#rd1", t !== "visit"); show("#rd2", t !== "visit"); };
+  $("#rt").onchange = sync; sync();
+  $("#rg").onclick = () => {
+    const t = val("#rt"), q = `?from=${val("#r1")}&to=${val("#r2")}`;
+    if (t === "visit") { if (!val("#rv")) return flash("Choose a visit report", false); window.open(`/api/report/visit/${val("#rv")}.pdf`, "_blank"); }
+    else if (t === "faculty") { const f = adm ? val("#rf") : "me"; if (!f) return flash("Choose a faculty member", false); window.open(`/api/report/faculty/${f}.pdf${q}`, "_blank"); }
+    else if (t === "summary") window.open(`/api/report/summary.pdf${q}`, "_blank");
+    else location.href = `/api/export?kind=reports&from=${val("#r1")}&to=${val("#r2")}`;
+  };
+}
+VIEWS.entries = async () => {
+  await load("entries", "faculty", "districts");
+  const pre = entFilter; entFilter = {};
+  $("#view").innerHTML = `<div class="card"><h2>Visit reports submitted by faculty</h2><div class="form">
+    <div><label>Faculty</label><select id="ff">${opts(C.faculty, f => `${f.name} (${f.emp_id})`, pre.faculty, "All faculty")}</select></div>
+    <div><label>District</label><select id="fd">${opts(C.districts, "name", "", "All districts")}</select></div>
+    <div><label>From</label><input type="date" id="f1"></div><div><label>To</label><input type="date" id="f2"></div>
+    <div><label>Search</label><input id="fs" placeholder="title, place, college…"></div></div><p class="mut" id="cnt"></p><div id="vt"></div></div>`;
+  const draw = () => {
+    const dn = (C.districts.find(d => d.id == val("#fd")) || {}).name, q = val("#fs").toLowerCase();
+    const list = C.entries.filter(e => (!val("#ff") || e.faculty_id == val("#ff")) && (!dn || e.district === dn) && (!val("#f1") || e.entry_date >= val("#f1")) && (!val("#f2") || e.entry_date <= val("#f2"))
+      && (!q || [e.title, e.place, e.college, e.faculty, e.details].join(" ").toLowerCase().includes(q)));
+    $("#cnt").textContent = `${list.length} of ${C.entries.length} visit reports`;
+    $("#vt").innerHTML = visitTable(list, "admin"); bindVisitTable("admin", VIEWS.entries);
+  };
+  ["#ff", "#fd", "#f1", "#f2"].forEach(i => $(i).onchange = draw); $("#fs").oninput = draw; draw();
+};
+
+VIEWS.reports = async () => {
+  await load("entries", "faculty");
+  $("#view").innerHTML = reportForm("admin") + `<div class="card"><h2>Faculty-wise summary</h2><div class="form"><div><label>From</label><input type="date" id="s1"></div><div><label>To</label><input type="date" id="s2"></div><div><button id="sb">Show summary</button></div></div><div id="sm"></div></div>
+    <div class="card"><h2>Import reports from Excel</h2><p>Upload an .xlsx exported from this portal (sheets <b>Visit Reports</b> and <b>Student Discussions</b>), or one you prepared with the same columns:
+    <i>Emp ID, Date, Title, Place, District, Taluk, College, Students Met, Details, Outcome</i> and <i>Emp ID, Date, Title, Student Name, Student Info, Student Input, Faculty Response</i>.
+    Faculty must already exist; duplicates are skipped. Photos are not part of Excel.</p><input type="file" id="xf" accept=".xlsx"> <button id="xb">Import</button></div>`;
+  bindReportForm("admin");
+  const draw = wrap(async () => {
+    const q = `?from=${val("#s1")}&to=${val("#s2")}`, s = await api("GET", "/api/summary" + q), t = s.totals;
+    $("#sm").innerHTML = `<div class="grid stats" style="margin:12px 0">${[["faculty", "Faculty"], ["visits", "Visits"], ["places", "Places visited"], ["students_met", "Students met"], ["discussions", "Discussions"], ["photos", "Photos"]].map(([k, n]) => `<div class="stat"><b>${t[k]}</b><span>${n}</span></div>`).join("")}</div>
+      <div class="tw"><table><thead><tr><th>Faculty</th><th>Dept</th><th>Assigned</th><th>Visits</th><th>Places</th><th>Students</th><th>Disc.</th><th>Photos</th><th></th></tr></thead><tbody>` +
+      s.rows.map(r => `<tr><td>${esc(r.name)}<br><small class="mut">${esc(r.emp_id)}</small></td><td>${esc(r.department)}</td><td>${r.assigned}</td><td>${r.visits}</td><td>${r.places}</td><td>${r.students_met}</td><td>${r.discussions}</td><td>${r.photos}</td>
+        <td style="white-space:nowrap"><a class="btn sm" target="_blank" href="/api/report/faculty/${r.id}.pdf${q}">PDF report</a> <button class="sec" data-fv="${r.id}">View visits</button></td></tr>`).join("") + `</tbody></table></div>` +
+      (s.by_district.length ? `<h3 style="color:var(--navy)">District-wise visits</h3>${table([[r => r.district || "(no district)", "District"], ["visits", "Visits"], ["students_met", "Students met"]], s.by_district)}` : "");
+    document.querySelectorAll("[data-fv]").forEach(b => b.onclick = () => { entFilter = {faculty: b.dataset.fv}; tab = "entries"; render(); });
+  });
+  $("#sb").onclick = draw; draw();
+  $("#xb").onclick = wrap(async () => {
+    const f = $("#xf").files[0]; if (!f) throw new Error("Choose an .xlsx file first");
+    const r = await api("POST", "/api/import", await f.arrayBuffer()); flash("Imported - visits: " + r.imported.visits + ", discussions: " + r.imported.discussions); draw();
+  });
+};
+
+VIEWS.data = async () => {
+  $("#view").innerHTML = `<div class="cols2"><div class="card"><h2>Export to Excel</h2>
+    <p>Downloads one workbook with all districts/taluks, places, colleges, faculty, assignments and faculty entries. Use it as a backup or report.</p>
+    <a class="btn" href="/api/export" download>Download Excel</a></div>
+  <div class="card"><h2>Import from Excel</h2>
+    <p>Upload an .xlsx. Recognised sheets (by header row):</p>
+    <ul class="mut"><li><b>District, Taluk</b> – adds districts &amp; taluks</li><li><b>Place, District, Taluk</b> – adds places</li>
+    <li><b>College, Code, District, Taluk</b> – adds colleges</li><li><b>Emp ID, Name, Department, Designation, Email, Phone</b> – adds faculty (password faculty123)</li></ul>
+    <p>Existing records are skipped, never overwritten.</p>
+    <input type="file" id="xf" accept=".xlsx"><br><br><button id="xb">Import</button></div></div>
+    <div class="card"><h2>Database file</h2><p>Everything is stored in <code>data/portal.db</code>. Copy that file to back up the whole system.</p></div>`;
+  $("#xb").onclick = wrap(async () => {
+    const f = $("#xf").files[0]; if (!f) throw new Error("Choose an .xlsx file first");
+    const r = await api("POST", "/api/import", await f.arrayBuffer());
+    flash("Imported: " + Object.entries(r.imported).map(([k, v]) => `${k}: ${v}`).join(", "));
+  });
+};
+
+VIEWS.pw = async () => {
+  $("#view").innerHTML = `<div class="card" style="max-width:420px"><h2>Change password</h2>
+    <label>Current password</label><input id="o" type="password"><label>New password</label><input id="n" type="password">
+    <label style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="sp2" style="width:auto"> Show passwords</label><br><button id="b">Change</button></div>`;
+  $("#sp2").onchange = () => { $("#o").type = $("#n").type = $("#sp2").checked ? "text" : "password"; };
+  $("#b").onclick = wrap(async () => { await api("POST", "/api/password", {old: val("#o"), new: val("#n")}); flash("Password changed"); $("#o").value = $("#n").value = ""; });
+};
+
+/* ---------- FACULTY VIEWS ---------- */
+VIEWS.mine = async () => {
+  await load("assignments");
+  $("#view").innerHTML = `<div class="card"><h2>Places assigned to you (${C.assignments.length})</h2>
+    ${table([["place","Place"],["taluk","Taluk"],["district","District"],["college","College"],["purpose","Purpose"],["assigned_on","Assigned on"],["status","Status"]], C.assignments, null, "Nothing assigned yet. The admin will assign places to you.")}</div>`;
+};
+VIEWS.myent = async () => {
+  await load("entries", "places", "colleges", "assignments");
+  $("#view").innerHTML = `<div class="card"><h2>New visit report</h2><div class="form">
+    <div><label>Title *</label><input id="et" placeholder="e.g. Admission outreach at Govt PU College"></div><div><label>Date of visit</label><input id="ed" type="date" value="${today()}"></div>
+    <div><label>Place</label><select id="ep">${placeOptsGrouped("")}</select></div><div><label>College / School</label><select id="ec">${opts(C.colleges, collegeLabel, "", "— College —")}</select></div>
+    <div><label>Students interacted</label><input id="es" type="number" min="0" value="0"></div></div>
+    <p><label>Details of the visit</label><textarea id="ex" rows="3"></textarea></p><p><label>Outcome / overall feedback</label><textarea id="eo" rows="2"></textarea></p>
+    <button id="eb">Save &amp; add photos / student discussions</button></div>
+    <div class="card"><h2>My visit reports (${C.entries.length})</h2>${visitTable(C.entries, "faculty")}</div>`;
+  $("#eb").onclick = wrap(async () => {
+    const r = await api("POST", "/api/entries", {title: val("#et"), entry_date: val("#ed"), place_id: val("#ep"), college_id: val("#ec"), students_met: val("#es"), details: val("#ex"), outcome: val("#eo")});
+    flash("Visit report created - now add photos and student discussions"); await openVisit(r.id, false, VIEWS.myent);
+  });
+  bindVisitTable("faculty", VIEWS.myent);
+};
+VIEWS.freport = async () => {
+  await load("entries");
+  const E = C.entries, sum = k => E.reduce((a, e) => a + (+e[k] || 0), 0);
+  const st = [[E.length, "My visits"], [new Set(E.map(e => e.place_id).filter(Boolean)).size, "Places visited"], [sum("students_met"), "Students met"], [sum("discussions"), "Discussions"], [sum("photos"), "Photos"]];
+  $("#view").innerHTML = `<div class="grid stats">${st.map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("")}</div><br>` + reportForm("faculty");
+  bindReportForm("faculty");
+};
+
+VIEWS.fplaces = async () => {
+  await load("districts", "taluks", "places", "colleges");
+  $("#view").innerHTML = `<div class="cols2"><div>${placeForm("places")}</div><div class="card"><h2>Add college</h2><div class="form">
+    <div><label>College name</label><input id="cn"></div><div><label>Code</label><input id="cc"></div>
+    <div><label>District</label><select id="cd">${opts(C.districts, "name", "", "— District —")}</select></div><div><label>Taluk</label><select id="ct"></select></div>
+    <div><button id="cb">Add college</button></div></div></div></div>
+    <div class="cols2"><div class="card"><h2>Places (${C.places.length})</h2>${table([["name","Place"],["taluk","Taluk"],["district","District"]], C.places)}</div>
+    <div class="card"><h2>Colleges (${C.colleges.length})</h2>${table([["name","College"],["taluk","Taluk"],["district","District"]], C.colleges)}</div></div>`;
+  bindPlaceForm("places", VIEWS.fplaces); cascade("#cd", "#ct");
+  $("#cb").onclick = wrap(async () => { await api("POST", "/api/colleges", {name: val("#cn"), code: val("#cc"), district_id: val("#cd"), taluk_id: val("#ct")}); flash("College added"); VIEWS.fplaces(); });
+};
+
+api("GET", "/api/me").then(m => { me = m; tab = m.role === "admin" ? "dash" : "mine"; render(); }).catch(renderLogin);
+</script>
+</body>
+</html>
