@@ -1,0 +1,15 @@
+# Linux server (systemd):  copy to /etc/systemd/system/, edit the paths/password, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now mitm-portal
+[Unit]
+Description=MITM Faculty Portal
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/mitm_portal
+Environment=PORT=8000 DATA_DIR=/var/lib/mitm_portal ADMIN_PASSWORD=ChangeMe-Now1 TRUST_PROXY=1
+ExecStart=/usr/bin/python3 /opt/mitm_portal/app.py
+Restart=always
+User=www-data
+
+[Install]
+WantedBy=multi-user.target
